@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฟอร์มรอเข้าซ่อม</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', sans-serif;
+      margin: 20px;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    label, select, input {
+      font-size: 16px;
+      padding: 10px;
+      height: 42px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background-color: white;
+      color: black;
+      flex: 1 1 180px;
+    }
+    form {
+      margin-top: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    input, select {
+      background-color: white;
+      color: black;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      padding: 10px 20px;
+      height: 42px;
+      border: none;
+      border-radius: 4px;
+      flex: none;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      flex: 1 1 120px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1000px;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    #filterRow input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px;
+      font-size: 14px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    @media (max-width: 768px) {
+      form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      input, select, button {
+        width: 100%;
+        flex: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>ระบบรอเข้าซ่อมปี 2568</h1>
+
+  <label for="employee">เลือกพนักงาน:</label>
+  <select id="employee">
+      <option value="ปฐม ญาณกิตติวุฒิ">ปฐม ญาณกิตติวุฒิ</option>
+      <option value="มนทิรา อภิวาท">มนทิรา อภิวาท</option>
+    <option value="จักรกฤษณ์ พลที">จักรกฤษณ์ พลที</option>
+  </select>
+
+  <form id="repairForm">
+    <input type="number" name="no" placeholder="ลำดับ" required />
+    <input type="date" name="claim_date" placeholder="วันทำเคลม" required />
+    <input type="text" name="license_plate" placeholder="ทะเบียน" required />
+    <input type="text" name="wip" placeholder="WIP No." required />
+    <select name="insurance" required>
+      <option value="">-- เลือกบริษัทประกัน --</option>
+      <option value="บริษัท วิริยะประกันภัย จำกัด (มหาชน)">วิริยะ</option>
+      <option value="บริษัท ประกันภัยไทยวิวัฒน์ จำกัด (มหาชน)">ไทยวิวัฒน์</option>
+      <option value="บริษัท เออร์โก ประกันภัย จำกัด (มหาชน)">ERGO</option>
+      <option value="บริษัท กรุงเทพประกันภัย จำกัด (มหาชน)">กรุงเทพ</option>
+      <option value="บริษัท แอกซ่าประกันภัย จำกัด (มหาชน)">AXA</option>
+      <option value="บริษัท ทิพยประกันภัย จำกัด (มหาชน)">ทิพยประกันภัย</option>
+      <option value="บริษัท ธนชาตประกันภัย จำกัด (มหาชน)">ธนชาต</option>
+      <option value="บริษัท เมืองไทยประกันภัย จำกัด (มหาชน)">เมืองไทย</option>
+      <option value="บริษัท แอลเอ็มจี ประกันภัย จำกัด">LMG</option>
+      <option value="บริษัท โตเกียวมารีนประกันภัย (ประเทศไทย) จำกัด (มหาชน)">คุ้มภัยโตเกียว</option>
+      <option value="บริษัท นวกิจประกันภัย จำกัด (มหาชน)">นวกิจ</option>
+      <option value="บริษัท อินทรประกันภัย จำกัด (มหาชน)">อินทร</option>
+      <option value="บริษัท เอ็ม เอส ไอ จี ประกันภัย (ประเทศไทย) จำกัด (มหาชน)">MSIG</option>
+      <option value="บริษัท ซับสามัคคีประกันภัย จำกัด (มหาชน)">ซัพสามัคคี</option>
+      <option value="บริษัท ฟอลคอนประกันภัย จำกัด (มหาชน)">ฟอลคอน</option>
+      <option value="บริษัท อาคเนย์ประกันภัย จำกัด (มหาชน)">อาคเนย์</option>
+      <option value="บริษัท มิตรแท้ประกันภัย จำกัด (มหาชน)">มิตรแท้</option>
+      <option value="บริษัท เทเวศประกันภัย จำกัด (มหาชน)">เทเวศ</option>
+      <option value="บริษัท กรุงไทยพานิชประกันภัย จำกัด (มหาชน)">กรุงไทยพาณิชย์</option>
+      <option value="บริษัท เอไอจี ประกันภัย (ประเทศไทย) จำกัด (มหาชน)">AIG</option>
+      <option value="บริษัท รู้ใจ จำกัด">รู้ใจ</option>
+      <option value="บริษัท อลิอันซ์ อยุธยา ประกันภัย จำกัด (มหาชน)">อลิอันซ์</option>
+      <option value="บริษัท ไอโออิ กรุงเทพ ประกันภัย จำกัด (มหาชน)">ไอโออิ</option>
+      <option value="บริษัท ไทยไพบูลย์ประกันภัย จำกัด (มหาชน)">ไทยไพบูลย์</option>
+      <option value="บริษัท สหมงคลประกันภัย จำกัด (มหาชน)">สหมงคล</option>
+      <option value="บริษัท บางกอกสหประกันภัย จำกัด (มหาชน)">บางกอกสหประกันภัย</option>
+      <option value="ซ่อมเงินสด">ซ่อมเงินสด</option>
+    </select>
+    <input type="text" name="repair_duration" placeholder="ระยะเวลาการซ่อม" required />
+    <input type="text" name="status" placeholder="สถานะ" required />
+    <input type="number" step="0.01" name="cost" placeholder="ยอดเงิน" required />
+    <button type="submit">บันทึก</button>
+  </form>
+
+  <h2>รายการที่บันทึกไว้</h2>
+  <div class="table-container">
+    <table id="dataTable">
+      <thead>
+        <tr>
+          <th>ลำดับ</th><th>วันเคลม</th><th>ทะเบียน</th><th>WIP</th><th>ประกัน</th><th>ระยะเวลาการซ่อม</th><th>สถานะ</th><th>ยอด</th>
+        </tr>
+        <tr id="filterRow">
+          <th><input type="text" placeholder="ค้นหา..." data-col="0"></th>
+          <th><input type="text" placeholder="ค้นหา..." data-col="1"></th>
+          <th><input type="text" placeholder="ค้นหา..." data-col="2"></th>
+          <th><input type="text" placeholder="ค้นหา..." data-col="3"></th>
+          <th><input type="text" placeholder="ค้นหา..." data-col="4"></th>
+          <th><input type="text" placeholder="ค้นหา..." data-col="5"></th>
+          <th><input type="text" placeholder="ค้นหา..." data-col="6"></th>
+          <th><input type="text" placeholder="ค้นหา..." data-col="7"></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    document.querySelectorAll('#filterRow input').forEach(input => {
+      input.addEventListener('keyup', function() {
+        const colIndex = this.dataset.col;
+        const filter = this.value.toLowerCase();
+        const rows = document.querySelectorAll('#dataTable tbody tr');
+        rows.forEach(row => {
+          const cell = row.cells[colIndex];
+          if (cell && cell.textContent.toLowerCase().includes(filter)) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

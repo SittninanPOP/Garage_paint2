@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Garage_paint — อัปโหลดไฟล์ข้อมูลเข้าระบบ</title>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* โทนเดียวกับ list_gja_imports.php */
+      --gja-bg:#0b1020; --gja-card:#121a33; --gja-stroke:#233057;
+      --gja-text:#e9eefc; --gja-soft:#a9b6de; --gja-accent:#7aa2ff;
+    }
+    html,body{
+      background:var(--gja-bg);
+      color:var(--gja-text);
+      margin:0;
+      font-family:"Noto Sans Thai",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* คอนเทนเนอร์หลักกว้าง 95% */
+    .wrap{ width:95%; margin:18px auto; }
+
+    /* Main menu (เหมือนที่ใช้ในอีกหน้า) */
+    .menu{ background:var(--gja-card); border:1px solid var(--gja-stroke); border-radius:12px;
+           padding:10px; display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+    .btn{ height:38px; padding:0 14px; border-radius:10px; border:1px solid var(--gja-stroke);
+          background:#13224a; color:#dbe6ff; text-decoration:none; display:inline-flex; align-items:center; cursor:pointer; }
+    .btn.primary{ background:#2a49a4; border-color:#3456bb; color:#fff; }
+    .btn:hover{ filter:brightness(1.1); }
+
+    /* การ์ดหลัก */
+    .card{ background:var(--gja-card); border:1px solid var(--gja-stroke); border-radius:14px; padding:18px; }
+
+    .title{ font-weight:700; font-size:20px; margin:0 0 6px; }
+    .sub{ color:var(--gja-soft); font-size:14px; margin:0 0 8px; }
+
+    /* โซนรายการหัวคอลัมน์ */
+    .cols{ display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 4px; }
+    .pill{ background:#0c142b; color:#cfe0ff; border:1px solid var(--gja-stroke); border-radius:999px; padding:6px 10px; font-size:12px; }
+
+    /* ฟอร์มอัปโหลด: ไม่เปลี่ยน name/action/โครงสร้างเดิม */
+    form{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:12px; }
+    label{ font-weight:600; font-size:14px; }
+    input[type="file"], select{
+      width:100%;
+      height:38px;
+      color:var(--gja-text);
+      background:#0b1430;
+      border:1px solid var(--gja-stroke);
+      border-radius:10px;
+      padding:6px 10px;
+    }
+    input[type="checkbox"]{ transform:scale(1.1); accent-color:#7aa2ff; margin-right:6px; }
+
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:4px; }
+    .btn.minw{ min-width:160px; text-align:center; }
+
+    /* กล่องช่วยอธิบาย/ทิป */
+    .tips{ background:#0c142b; border:1px solid var(--gja-stroke); border-radius:12px; padding:10px; color:#cfe0ff; font-size:13px; margin-top:8px; }
+    .tips b{ color:#fff; }
+
+    /* จอแคบ */
+    @media (max-width: 780px){
+      .actions{ flex-direction:column; }
+      .btn.minw{ width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Main menu -->
+    <nav class="menu">
+      <a href="upload_gja.html" class="btn primary">📤 อัปโหลดไฟล์</a>
+      <a href="list_gja_imports.php" class="btn">📋 รายการงานซ่อม</a>
+      <a class="btn" href="repair_process_overview.php">📊 สรุปกระบวนการจัดซ่อม</a>
+    </nav>
+
+    <!-- การ์ดหลัก -->
+    <div class="card">
+      <h1 class="title">อัปโหลดไฟล์ข้อมูลเข้าระบบ</h1>
+      <p class="sub">รองรับ <b>.xlsx</b> (PhpSpreadsheet) หรือ <b>.csv</b> โดยหัวคอลัมน์ทั้งหมดต้องเรียงตามลำดับด้านล่าง</p>
+
+      <!-- รายชื่อคอลัมน์แบบ pill ให้สอดคล้องธีมใหม่ -->
+      <div class="cols" aria-label="column-list">
+        <span class="pill">WIP</span>
+        <span class="pill">Job number</span>
+        <span class="pill">CreateDate</span>
+        <span class="pill">DateDueIn</span>
+        <span class="pill">Salutation</span>
+        <span class="pill">Reg no</span>
+        <span class="pill">Operator</span>
+        <span class="pill">Stat</span>
+        <span class="pill">Model</span>
+        <span class="pill">Chassis number</span>
+        <span class="pill">GateNo</span>
+        <span class="pill">Service code</span>
+        <span class="pill">Labour Amount</span>
+        <span class="pill">Part Amount</span>
+        <span class="pill">Total Amount</span>
+        <span class="pill">Cust Contact</span>
+      </div>
+
+      <!-- ฟอร์มเดิม: โครงสร้าง/แอ็คชันเดิมทุกอย่าง -->
+      <form action="import_gja.php" method="post" enctype="multipart/form-data">
+        <label>
+          เลือกไฟล์ Excel/CSV
+          <input type="file" name="data_file" accept=".xlsx,.csv" required>
+        </label>
+
+        <label>
+          โหมดทำงาน
+          <select name="mode">
+            <option value="preview">Preview (ดูตัวอย่างก่อนบันทึก)</option>
+            <option value="import">Import จริง (บันทึกฐานข้อมูล)</option>
+          </select>
+        </label>
+
+        <label style="display:flex;align-items:center;">
+          <input type="checkbox" name="has_header" checked>
+          แถวแรกเป็นหัวตาราง
+        </label>
+
+        <div class="tips">
+          <b>คำแนะนำ:</b> ถ้าไฟล์มีตัวอักษรไทย แนะนำให้บันทึกเป็น UTF-8 และตรวจสอบชื่อคอลัมน์ให้ตรงตามตัวอย่างด้านบน
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary minw">ดำเนินการ</button>
+          <a class="btn minw" href="list_gja_imports.php">ดูข้อมูลที่นำเข้า</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

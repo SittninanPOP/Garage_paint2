@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1b1f24;--primary:#0b5ed7;--radius:16px;--ring:rgba(11,94,215,.35)}
+html,body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,'Noto Sans Thai',Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+h1.page-title{font-size:26px;font-weight:700;text-align:center;margin:12px auto 18px}
+.card-shell{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,.06);padding:18px;margin:0 auto 24px}
+/* Pro Tabs */
+.topnav{display:flex;justify-content:center;gap:28px;align-items:center;background:transparent;padding:10px 0 14px;border-bottom:1px solid #e5e7eb;margin:0 auto 20px;max-width:980px}
+.topnav a{position:relative;color:#374151;text-decoration:none;font-weight:600;padding:8px 2px;border-radius:6px;display:inline-block;transition:color .18s}
+.topnav a:hover{color:var(--primary)} .topnav a.active{color:var(--primary)}
+.topnav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:3px;border-radius:3px;background:var(--primary)}
+/* Inputs */
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;font-size:16px;background:#fbfbfe;transition:border .15s,box-shadow .15s,background .15s;box-sizing:border-box}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px var(--ring);background:#fff}
+button[type=submit]{width:100%;padding:14px 16px;font-size:16px;font-weight:700;border:0;border-radius:12px;cursor:pointer;background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(11,94,215,.25)}
+</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+  function handleStatusChange() {
+    const status = document.getElementById("status").value;
+    const dateGroup = document.getElementById("appointmentDateGroup");
+
+    if (status === "รอลูกค้าเข้าซ่อม") {
+      dateGroup.style.display = "block";
+    } else {
+      dateGroup.style.display = "none";
+      document.getElementById("appointment_date").value = ""; // clear date
+    }
+  }
+</script>
+  <body>
+
+  <!-- ✅ LOGO -->
+  <div style="text-align: center; margin-bottom: 20px;">
+  <img src="images/logo.png" alt="Company Logo" style="max-height: 100px; width: auto;">
+</div>
+  <title>ฟอร์มรอเข้าซ่อมปี 2568 version 1.2</title>
+
+  <!-- ✅ โหลดฟอนต์ Noto Sans Thai จาก Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    select, input[type="date"] {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: 'Noto Sans Thai', sans-serif;
+}
+
+
+       body {
+      font-family: 'Noto Sans Thai', sans-serif;
+      padding: 20px;
+      background-color: #fefefe;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    form {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: 100%;
+      box-sizing: border-box;
+      font-family: 'Noto Sans Thai', sans-serif;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      background-color: #000000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 30px;
+      font-family: 'Noto Sans Thai', sans-serif;
+    }
+
+    button:hover {
+      background-color: #5c5b5b;
+    }
+
+    @media print {
+      button { display: none; }
+    }
+  </style>
+
+<style id="pro-ui-2025">
+:root{--bg:#f6f7fb;--card:#fff;--text:#1b1f24;--primary:#000000;--primary-600:#000000;--ring:rgba(11,94,215,.35);--radius:16px}
+html,body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,'Noto Sans Thai',Arial,sans-serif;margin:0;padding:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+h1.page-title{font-size:26px;font-weight:700;text-align:center;margin:12px auto 18px}
+.card-shell{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,.06);padding:18px;margin:0 auto 24px}
+.topnav{display:flex;justify-content:center;gap:28px;align-items:center;background:transparent;padding:10px 0 14px;border-bottom:1px solid #e5e7eb;margin:0 auto 20px;max-width:980px}
+.topnav a{position:relative;color:#374151;text-decoration:none;font-weight:600;padding:8px 2px;border-radius:6px;display:inline-block;transition:color .18s}
+.topnav a:hover{color:var(--primary)}
+.topnav a.active{color:var(--primary)}
+.topnav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:3px;border-radius:3px;background:var(--primary)}
+</style>
+
+</head>
+<body>
+<!--<nav class="topnav">
+  <a href="form.html" class="active">ฟอร์ม</a>
+  <a href="result.php">ผลลัพธ์</a>
+</nav>-->
+<nav class="main-menu">
+  <a href="form.html" class="<?= basename($_SERVER['PHP_SELF']) == 'form.html' ? 'active' : '' ?>">📥 เพิ่มข้อมูล</a>
+  <a href="result.php" class="<?= basename($_SERVER['PHP_SELF']) == 'result.php' ? 'active' : '' ?>">📊 ผลลัพธ์</a>
+  <a href="in_service.php" class="<?= basename($_SERVER['PHP_SELF']) == 'in_service.php' ? 'active' : '' ?>">🚗 รถเข้าซ่อมแล้ว</a>
+</nav>
+
+<style>
+  .main-menu {
+    background-color: #000000;
+    padding: 15px 0;
+    text-align: center;
+  }
+
+  .main-menu a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    margin: 0 20px;
+    padding-bottom: 4px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .main-menu a:hover {
+    border-bottom: 3px solid #fff;
+  }
+
+  .main-menu a.active {
+    border-bottom: 3px solid yellow;
+    font-weight: bold;
+  }
+
+  @media screen and (max-width: 600px) {
+    .main-menu a {
+      display: block;
+      margin: 10px 0;
+    }
+  }
+</style>
+
+
+  <h2>ระบบรอเข้าซ่อมปี 2568 v1.5(Update 27.08.2025)</h2>
+
+  <form action="insert.php" method="post">
+
+    <div class="form-group">
+      <label>เลือกพนักงาน:</label>
+      <select name="staff" required>
+        <option value="">-- เลือกพนักงาน --</option>
+        <option>ปฐม ญาณกิตติวุฒิ</option>
+        <option>จักรกฤษณ์ พลที</option>
+        <option>มนทิรา อภิวาท</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <!-- เดิม: <input name="sequence" ...>  เอาออก/ปิดไม่ให้คีย์ -->
+      <label>ลำดับ:</label>
+      <input type="text" value="Auto" readonly disabled>
+    </div>
+
+    <div class="form-group">
+      <label>วันที่:</label>
+      <input type="date" name="date" required>
+    </div>
+
+    <div class="form-group">
+      <label>ทะเบียน:</label>
+      <input type="text" name="license_plate" required>
+    </div>
+
+    <div class="form-group">
+      <label>WIP No.:</label>
+      <input type="text" name="wip_no" required>
+    </div>
+
+    <div class="form-group">
+      <label>บริษัทประกัน:</label>
+      <select name="insurance">
+        <option value="">-- เลือกบริษัทประกัน --</option>
+        <option>บริษัท นิวแฮมพ์เชอร์ อินชัวรันส์ สาขาประเทศไทย จำกัด</option>
+        <option>บริษัท แอกซ่าประกันภัย จำกัด (มหาชน)</option>
+        <option>บมจ. เคเอสเค ประกันภัย (ประเทศไทย)</option>
+        <option>บริษัท แอลเอ็มจี ประกันภัย จำกัด (มหาชน)</option>
+        <option>เอ็ม เอส ไอ จี ประกันภัย (ประเทศไทย)</option>
+        <option>บริษัท ทิพยประกันภัย จำกัด (มหาชน)</option>
+        <option>บริษัท วิริยะประกันภัย จำกัด (มหาชน)</option>
+        <option>บริษัท กรุงเทพประกันภัย จำกัด (มหาชน)</option>
+        <option>บริษัท เทเวศประกันภัย จำกัด (มหาชน)</option>
+        <option>บริษัท ประกันภัยไทยวิวัฒน์ จำกัด (มหาชน)</option>
+        <option>บริษัท ชับบ์สามัคคีประกันภัย จำกัด (มหาชน)</option>
+        <option>บริษัท เมืองไทยประกันภัย จำกัด (มหาชน)</option>
+        <option>บริษัท ธนชาตประกันภัย จำกัด (มหาชน)</option>
+        <option>บริษัท อาคเนย์ประกันภัย จำกัด (มหาชน)</option>
+        <option>บริษัท ฟอลคอนประกันภัย จำกัด (มหาชน)</option>
+        <option>บริษัท แปซิฟิค ครอส ประกันสุขภาพ จำกัด (มหาชน)</option>
+        <option>บริษัท เจนเนอราลี่ประกันภัย (ไทยแลนด์) จำกัด (มหาชน)</option>
+        <option>บริษัท เอไอจี ประกันภัย (ประเทศไทย) จำกัด</option>
+        <option>บริษัท ไทยเศรษฐกิจประกันภัย จำกัด (มหาชน)</option>
+        <option>บริษัท เอ็ม เอส ไอ จี อินชัวรันซ์ (ประเทศไทย) จำกัด (มหาชน)</option>
+        <option>บริษัท สหมงคลประกันภัย จำกัด (มหาชน)</option>
+        <option>บริษัท อินทรประกันภัย จำกัด (มหาชน)</option>
+        <option>บริษัท แกรนด์แอสชัวรันส์ จำกัด</option>
+        <option>บริษัท พรูเด็นเชียล ประกันชีวิต (ประเทศไทย) จำกัด (มหาชน)</option>
+        <option>บริษัท นวกิจประกันภัย จํากัด (มหาชน)</option>
+        <option>บริษัท คุ้มภัยโตเกียวมารีนประกันภัย (ประเทศไทย) จํากัด (มหาชน)</option>
+        <option>บริษัท เออร์โกประกันภัย (ประเทศไทย) จํากัด (มหาชน)</option>
+        <option>ซ่อมด้วยเงินสด</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+  <label>วันที่กรมธรรม์หมดอายุ:</label>
+  <input type="date" name="policy_expiry_date">
+     </div>
+
+<div class="form-group">
+  <label for="status">สถานะ:</label>
+  <select id="status" name="status" onchange="handleStatusChange()" required>
+    <option value="">-- เลือกสถานะ --</option>
+    <option value="รออะไหล่ AF">รออะไหล่ AF</option>
+    <option value="รอลูกค้าเข้าซ่อม">รอลูกค้าเข้าซ่อม</option>
+    <option value="ติดต่อไม่ได้">ติดต่อไม่ได้</option>
+    <option value="รถเข้าซ่อมแล้ว">รถเข้าซ่อมแล้ว</option>
+
+  </select>
+</div>
+
+<div class="form-group" id="appointmentDateGroup" style="display: none;">
+  <label for="appointment_date">วันที่นัดเข้าซ่อม:</label>
+  <input type="date" id="appointment_date" name="appointment_date">
+</div>
+
+   
+    <div class="form-group">
+      <label>ยอดเงิน:</label>
+      <input type="number" name="amount" step="0.01">
+    </div>
+
+    <button type="submit">บันทึกข้อมูล</button>
+
+  </form>
+
+</body>
+</html>
